@@ -12,9 +12,9 @@ Kuva 1. Airgeddonin kartoitus verkosta.
 
 Kuvasta nähdään suoraan pariin ensimmäiseen kysymykseen vastaukset.
 
-* 01. What is the channel that the wifi-global Access Point is currently using?
-* 02. What is the MAC of the wifi-IT client?
-* 03. What is the probe of 78:C1:A7:BF:72:46?
+* What is the channel that the wifi-global Access Point is currently using?
+* What is the MAC of the wifi-IT client?
+* What is the probe of 78:C1:A7:BF:72:46?
  
 Alempana kuvassa merkattu mistä vastaukset löytyvät
 
