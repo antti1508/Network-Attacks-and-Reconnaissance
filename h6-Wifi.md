@@ -15,6 +15,7 @@ Kuvasta nähdään suoraan pariin ensimmäiseen kysymykseen vastaukset.
 * What is the channel that the wifi-global Access Point is currently using?
 * What is the MAC of the wifi-IT client?
 * What is the probe of 78:C1:A7:BF:72:46?
+* What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88:26)?
  
 Alempana kuvassa merkattu mistä vastaukset löytyvät
 
@@ -26,6 +27,19 @@ Vihreä suorakulmio: vastaus kohtaan 1
 Sininen suorakulmio: vastaus kohtaan 2
 Kelatinen suorakulmio: vastaus kohtaan 3
 
+Pienen verkosta etsiskelyn jälkeen selvisi, että tylkaly mdk4 on hyvä selvittämään essid:tä joten ajoin sen wlan0 verkkoon, jotta löytäisin vastauksen kysymykseen 4. Alla kuva mdk4:n moduuleista:
+
+<img width="1131" height="764" alt="image" src="https://github.com/user-attachments/assets/f680facc-686b-47c2-a231-008cc7f03281" />
+
+Kuva 3. mdk4 moduulit
+
+Kohdan 4 saa brutettua työkalulla mdk4.
+
+Tämän jälkeen avasin Wiresharkin ja sen kautta löytyi yhden käyttäjän tunnukset:
+
+<img width="2287" height="864" alt="image" src="https://github.com/user-attachments/assets/53582249-7ba2-4e5d-8ccc-46cf497ab558" />
+
+Kuva 4. Käyttäjän free1 tunnukset.
 
 ## b) Kirjoita raportti siitä mitä opit ja mitkä asia yllättivät sinut kun tutustuit harjoitukseen.
 
