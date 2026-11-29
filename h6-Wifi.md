@@ -52,3 +52,5 @@ Iso-Anttila, L. 2026. https://hhmoodle.haaga-helia.fi/pluginfile.php/5055846/mod
 
 https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/
 
+https://lab.wifichallenge.com
+
