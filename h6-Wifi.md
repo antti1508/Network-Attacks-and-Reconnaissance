@@ -49,7 +49,7 @@ Eniten harjoituksessa yllätti se, kuinka vaivatonta suojaamattoman tai heikosti
 
 ## c) Miten suhtautumisesi WLANin turvallisuuteen muuttui sen jälkeen, kun teit harjoitukset?
 
-Harjoitusten jälkeen suhtautumiseni langattomien verkkojen turvallisuuteen muuttui huomattavasti kriittisemmäksi. Aiemmin saatoin ajatella, että pelkkä verkon piilottaminen (hidden SSID) tai avoimen vierasverkon käyttäminen perusselaamiseen on melko harmitonta, mutta harjoitus osoitti konkreettisesti, kuinka helppoa passiivinen salakuuntelu ja tiedonkeruu ovat.
+Harjoitusten jälkeen suhtautumiseni langattomien verkkojen turvallisuuteen muuttui huomattavasti kriittisemmäksi. Aiemmin saatoin ajatella, että avoimen vierasverkon käyttäminen perusselaamiseen on melko harmitonta, mutta harjoitus osoitti konkreettisesti, kuinka helppoa passiivinen salakuuntelu ja tiedonkeruu ovat.
 
 Jatkossa kiinnitän entistä tarkempaa huomiota siihen, millaisiin verkkoihin yhdistän omilla laitteillani. Avoimia salaamattomia WLAN-verkkoja tulisi välttää kokonaan tai vähintään käyttää niiden kanssa aina luotettavaa VPN-yhteyttä, jotta kaikki liikenne on salattua jo ennen tukiasemaa. Lisäksi omissa verkoissa tulee varmistaa, että käytössä on vahva salaus (vähintään WPA2, mieluiten WPA3) ja pitkä salasana, eikä tietoturvaa koskaan jätetä pelkän piilotetun verkkonimen varaan (Iso-Anttila 2026).
 
