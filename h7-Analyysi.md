@@ -17,6 +17,7 @@ sudo tcpdump -D
 sudo tcpdump -i wlan0 -w capture.pcap
 sudo tcpdump -r capture.pcap
 ```
+
 ### Wifi-liikenne
 
 Wifi-verkkojen tutkimiseen käytin erityisesti `Airgeddon`- ja `Aircrack-ng`-työkalupakkeja. `Airgeddon` tarjoaa käyttöliittymän, josta voidaan käynnistää erilaisia työkaluja. Sillä voidaan myös ottaa verkkokortin monitor-tila käyttöön helposti.
@@ -39,6 +40,7 @@ sudo airmon-ng stop wlan0mon
 ```bash
 aircrack-ng -w wordlist.txt capture.cap
 ```
+
 (WiFiChallenge Lab 2026)
 
 ### NFC ja RFID
@@ -56,7 +58,7 @@ Radiosignaaleja voidaan vastaanottaa SDR-laitteella (Software Defined Radio). Si
 | Verkkoliikenteen kaappaus | `tcpdump` |
 | Pakettien analysointi | `Wireshark` |
 | Verkon kartoitus | `nmap` |
-| Wifi multitool | `airgeddon`
+| Wifi multitool | `airgeddon` |
 | Wifi liikenteen havainnointi | `airmon-ng` ja `airodump-ng` |
 | Wifi pen | `aircrack-ng` |
 | NFC-tools | `NFC Tools` |
@@ -78,21 +80,45 @@ Aloitin analysoimalla signaalia `rtl_433`-ohjelmalla, jolla voidaan tunnistaa er
 rtl_433 -r g001_433.92M_250k.cu8
 rtl_433 -A -r g001_433.92M_250k.cu8
 ```
+
 Ensimmäisessä komennossa `-r` tarkoittaa, että ohjelma lukee signaalin valmiista tiedostosta SDR-vastaanottimen sijaan. Ohjelma yrittää tunnistaa signaalin sisältämän protokollan ja purkaa siitä tietoja.
 
 Toisessa komennossa `-A` ottaa käyttöön Pulse Analyzer -toiminnon, joka analysoi signaalin pulsseja ja niiden ajoituksia. Tulosteesta voidaan tarkastella esimerkiksi pulssien ja taukojen pituuksia sekä mahdollisia toistuvia kuvioita. Ohjelma yrittää myös päätellä signaalin koodaustapaa.
 
 (Merbanan s.a)
 
-# b) Vapaaehtoinen bonus: Analysoi jokin signaalin urh-sovelluksella.
+Komennon tuloste:
+
+<img width="1911" height="891" alt="image" src="https://github.com/user-attachments/assets/5d465259-1759-4e63-ab32-7438ca2bea7a" />
+
+Kuva 1. Tiedosto avattuna rtl_433-ohjelmalla.
+
+Ohjelma tunnistaa signaalin olevan OOK-tyyppinen (On-Off Keying, eli radiosignaalia joko lähetetään tai ei lähetetä).
+
+Ajoitusten perusteella `rtl_433` päättelee modulaation olevan PWM (Pulse Width Modulation, pulssinleveysmodulaatio), jossa bitit erotetaan pulssin keston perusteella. Tulosteen alaosassa `pulse_slicer_pwm` purkaa signaalista varsinaisen datan heksadesimaalimuodossa: `{21}e768f8`. Tämä tarkoittaa, että viesti on 21 bittiä pitkä, ja sama koodi toistuu lähetyksessä useita kertoja peräkkäin vastaanoton varmistamiseksi.
+
+`rtl_433`-ohjelma ehdotti vielä käyttämään flex decoder -toimintoa `-X`-parametrilla, joten kokeilin komentoa:
+
+```bash
+rtl_433 -X 'n=Byron_testi,m=OOK_PWM,s=484,l=984,r=3032,g=1032,t=200,y=0' -r g001_433.92M_250k.cu8
+```
+
+Ja sain seuraavanlaisen tulosteen:
+
+<img width="1156" height="913" alt="image" src="https://github.com/user-attachments/assets/a2b677e8-b68b-45b7-b47f-9f19798b2b85" />
+
+Kuva 2. rtl_433-tuloste -X parametrilla.
+
+Flex decoder tunnisti lähetyksen määritellyllä nimellä (`Byron_testi`) ja purki sen suoraan selkeään muotoon ilman pulssianalysaattorin raakadataa. Tulosteesta varmistui, että sama 21-bittinen datapaketti (`e768f8`) toistuu lähetyksessä yhteensä 50 kertaa (`count: 50`).
 
 ## Lähteet
+
 Jokinen, A. 2026. Omat muistiinpanot ja kotitehtävät opintojaksolta Verkkoon tunkeutuminen ja tiedustelu. Haaga-Helia ammattikorkeakoulu. Helsinki.
 
 Karvinen, T. & Iso-Anttila, L. 2026a. Verkkoon tunkeutuminen ja tiedustelu. Kurssisivusto. Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/. Luettu: 6.12.2026.
 
 Karvinen, T. & Iso-Anttila, L. 2026b. Verkkoon tunkeutuminen ja tiedustelu. Luennot syksy 2026. Haaga-Helia ammattikorkeakoulu. Helsinki.
 
-WiFiChallenge Lab 2026. WiFiChallenge Lab 2.1. Harjoitusympäristö. Luettavissa: https://lab.wifichallenge.com/. Luettu: 6.12.2026.
+Merbanan s.a. rtl_433 – Operation. GitHub-dokumentaatio. Luettavissa: https://github.com/merbanan/rtl_433/blob/master/docs/OPERATION.md. Luettu: 6.12.2026.
 
-https://github.com/merbanan/rtl_433/blob/master/docs/OPERATION.md
+WiFiChallenge Lab 2026. WiFiChallenge Lab 2.1. Harjoitusympäristö. Luettavissa: https://lab.wifichallenge.com/. Luettu: 6.12.2026.
