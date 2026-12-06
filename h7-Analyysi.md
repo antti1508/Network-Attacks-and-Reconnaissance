@@ -6,6 +6,8 @@
 
 Langaton tiedonsiirto perustuu radioaaltoihin. Taajuus ja aallonpituus ovat kääntäen verrannollisia: korkeampi taajuus tarkoittaa lyhyempää aallonpituutta. Eri laitteet käyttävät eri taajuusalueita, esimerkiksi Wifi 2,4 ja 5 GHz, sekä monet langattomat sensorit 433 ja 868 MHz.
 
+(Karvinen, T. & Iso-Anttila, L. 2026a)
+
 ### Verkkoliikenteen kaappaus ja analyysi
 
 Verkkoliikennettä voi kaapata esimerkiksi `tcpdump`-ohjelmalla ja analysoida tallennettua liikennettä `Wiresharkilla`.
@@ -37,6 +39,7 @@ sudo airmon-ng stop wlan0mon
 ```bash
 aircrack-ng -w wordlist.txt capture.cap
 ```
+(WiFiChallenge Lab 2026)
 
 ### NFC ja RFID
 
