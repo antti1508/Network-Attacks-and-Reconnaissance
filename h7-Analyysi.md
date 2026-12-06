@@ -40,7 +40,7 @@ aircrack-ng -w wordlist.txt capture.cap
 
 ### NFC ja RFID
 
-NFC-tageja voi lukea puhelimella esimerkiksi `NFC Tools` -sovelluksella. Sillä voidaan tarkastella tagin sisältämää NDEF-dataa, kuten tekstiä ja URL-osoitteita.
+NFC-tageja voi lukea puhelimella esimerkiksi `NFC Tools` -sovelluksella. Sillä voidaan tarkastella tagin sisältämää dataa, kuten tekstiä ja URL-osoitteita.
 
 ### Radiosignaalien analysointi
 
