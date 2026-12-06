@@ -59,7 +59,7 @@ Radiosignaaleja voidaan vastaanottaa SDR-laitteella (Software Defined Radio). Si
 | NFC-tools | `NFC Tools` |
 | NFC tutkiminen | `Proxmark3` |
 | Radiosignaalien analysointi | `URH` |
-| Radiolaitteiden lähetteiden tunnistaminen | `rtl_433` |
+| Radiolaitteiden tunnistaminen | `rtl_433` |
 
 # a) Analysoi signaali. Etsi verkosta, tuota tai nauhoita esimerkkisignaali.
 
