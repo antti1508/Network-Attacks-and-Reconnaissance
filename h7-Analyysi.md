@@ -63,6 +63,22 @@ Radiosignaaleja voidaan vastaanottaa SDR-laitteella (Software Defined Radio). Si
 
 # a) Analysoi signaali. Etsi verkosta, tuota tai nauhoita esimerkkisignaali.
 
+Päätin analysoida Byron BY101 -ovikellon radiosignaalin, jonka löysin `rtl_433_tests`-projektin GitHub-repositoriosta. Valitsin kyseisen signaalin, koska se on valmiiksi tallennettu ja sen analysointiin ei tarvitse omaa SDR-vastaanotinta.
+
+[Byron BY101 github repo](https://github.com/merbanan/rtl_433_tests/tree/master/tests/Byron-BY101)
+
+Aloitin analysoimalla signaalia `rtl_433`-ohjelmalla, jolla voidaan tunnistaa erilaisia radiolaitteiden lähetyksiä ja purkaa niiden sisältämää dataa. Käytin tähän komentoja:
+
+```bash
+rtl_433 -r g001_433.92M_250k.cu8
+rtl_433 -A -r g001_433.92M_250k.cu8
+```
+Ensimmäisessä komennossa `-r` tarkoittaa, että ohjelma lukee signaalin valmiista tiedostosta SDR-vastaanottimen sijaan. Ohjelma yrittää tunnistaa signaalin sisältämän protokollan ja purkaa siitä tietoja.
+
+Toisessa komennossa `-A` ottaa käyttöön Pulse Analyzer -toiminnon, joka analysoi signaalin pulsseja ja niiden ajoituksia. Tulosteesta voidaan tarkastella esimerkiksi pulssien ja taukojen pituuksia sekä mahdollisia toistuvia kuvioita. Ohjelma yrittää myös päätellä signaalin koodaustapaa.
+
+(Merbanan s.a)
+
 # b) Vapaaehtoinen bonus: Analysoi jokin signaalin urh-sovelluksella.
 
 ## Lähteet
@@ -73,3 +89,5 @@ Karvinen, T. & Iso-Anttila, L. 2026a. Verkkoon tunkeutuminen ja tiedustelu. Kurs
 Karvinen, T. & Iso-Anttila, L. 2026b. Verkkoon tunkeutuminen ja tiedustelu. Luennot syksy 2026. Haaga-Helia ammattikorkeakoulu. Helsinki.
 
 WiFiChallenge Lab 2026. WiFiChallenge Lab 2.1. Harjoitusympäristö. Luettavissa: https://lab.wifichallenge.com/. Luettu: 6.12.2026.
+
+https://github.com/merbanan/rtl_433/blob/master/docs/OPERATION.md
