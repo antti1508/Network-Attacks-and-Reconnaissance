@@ -48,7 +48,7 @@ Radiosignaaleja voidaan vastaanottaa SDR-laitteella (Software Defined Radio). Si
 
 ### Kurssin työkalut taulukossa
 
-| Tehtävä | Työkalu |
+| Alue | Työkalu |
 |---|---|
 | Verkkoliikenteen kaappaus | `tcpdump` |
 | Pakettien analysointi | `Wireshark` |
