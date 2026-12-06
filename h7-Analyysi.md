@@ -4,7 +4,7 @@
 
 ### Sähkömagneettinen spektri
 
-Langaton tiedonsiirto perustuu radioaaltoihin. Taajuus ja aallonpituus ovat kääntäen verrannollisia: korkeampi taajuus tarkoittaa lyhyempää aallonpituutta. Eri laitteet käyttävät eri taajuusalueita, esimerkiksi Wi-Fi 2,4 ja 5 GHz, sekä monet langattomat sensorit 433 ja 868 MHz.
+Langaton tiedonsiirto perustuu radioaaltoihin. Taajuus ja aallonpituus ovat kääntäen verrannollisia: korkeampi taajuus tarkoittaa lyhyempää aallonpituutta. Eri laitteet käyttävät eri taajuusalueita, esimerkiksi Wifi 2,4 ja 5 GHz, sekä monet langattomat sensorit 433 ja 868 MHz.
 
 ### Verkkoliikenteen kaappaus ja analyysi
 
@@ -23,7 +23,7 @@ Wifi-verkkojen tutkimiseen käytin erityisesti `Airgeddon`- ja `Aircrack-ng`-ty�
 sudo bash airgeddon.sh
 ```
 
-`Aircrack-ng` sisältää erillisiä työkaluja Wi-Fi-liikenteen havainnointiin. Esimerkiksi `airmon-ng` ottaa monitor-tilan käyttöön ja `airodump-ng` näyttää havaittavia tukiasemia ja langatonta liikennettä.
+`Aircrack-ng` sisältää erillisiä työkaluja WiFi-liikenteen havainnointiin. Esimerkiksi `airmon-ng` ottaa monitor-tilan käyttöön ja `airodump-ng` näyttää havaittavia tukiasemia ja langatonta liikennettä.
 
 ```bash
 sudo airmon-ng start wlan0
