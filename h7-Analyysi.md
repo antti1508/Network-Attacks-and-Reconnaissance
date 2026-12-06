@@ -61,6 +61,8 @@ Radiosignaaleja voidaan vastaanottaa SDR-laitteella (Software Defined Radio). Si
 | Radiosignaalien analysointi | `URH` |
 | Radiolaitteiden tunnistaminen | `rtl_433` |
 
+(Karvinen, T. & Iso-Anttila, L. 2026b & Jokinen, A. 2026)
+
 # a) Analysoi signaali. Etsi verkosta, tuota tai nauhoita esimerkkisignaali.
 
 Päätin analysoida Byron BY101 -ovikellon radiosignaalin, jonka löysin `rtl_433_tests`-projektin GitHub-repositoriosta. Valitsin kyseisen signaalin, koska se on valmiiksi tallennettu ja sen analysointiin ei tarvitse omaa SDR-vastaanotinta.
