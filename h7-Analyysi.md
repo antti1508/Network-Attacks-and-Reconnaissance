@@ -15,9 +15,9 @@ sudo tcpdump -D
 sudo tcpdump -i wlan0 -w capture.pcap
 sudo tcpdump -r capture.pcap
 ```
-### Wi-Fi-liikenne
+### Wifi-liikenne
 
-Wi-Fi-verkkojen tutkimiseen käytin erityisesti `Airgeddon`- ja `Aircrack-ng`-työkalupakkeja. `Airgeddon` tarjoaa käyttöliittymän, josta voidaan käynnistää erilaisia työkaluja. Sillä voidaan myös ottaa verkkokortin monitor-tila käyttöön helposti.
+Wifi-verkkojen tutkimiseen käytin erityisesti `Airgeddon`- ja `Aircrack-ng`-työkalupakkeja. `Airgeddon` tarjoaa käyttöliittymän, josta voidaan käynnistää erilaisia työkaluja. Sillä voidaan myös ottaa verkkokortin monitor-tila käyttöön helposti.
 
 ```bash
 sudo bash airgeddon.sh
